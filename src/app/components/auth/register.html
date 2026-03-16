@@ -1,0 +1,36 @@
+<div class="auth-container">
+  <div class="auth-card" style="max-width: 500px;"> <h2>Novi nalog 🧸</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div class="form-group">
+        <label>Ime</label>
+        <input type="text" [(ngModel)]="noviKorisnik.ime">
+      </div>
+      <div class="form-group">
+        <label>Prezime</label>
+        <input type="text" [(ngModel)]="noviKorisnik.prezime">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="noviKorisnik.email">
+    </div>
+
+    <div class="form-group">
+      <label>Telefon</label>
+      <input type="text" [(ngModel)]="noviKorisnik.telefon">
+    </div>
+
+    <div class="form-group">
+      <label>Lozinka</label>
+      <input type="password" [(ngModel)]="noviKorisnik.lozinka">
+    </div>
+
+    <button class="btn-auth btn-reg" (click)="registrujSe()">Kreiraj nalog</button>
+    
+    <p class="switch-text">
+      Već imaš nalog? <a routerLink="/login" class="switch-link">Prijavi se</a>
+    </p>
+  </div>
+</div>

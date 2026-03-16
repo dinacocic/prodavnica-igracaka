@@ -1,0 +1,17 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Prijava 👋</h2>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="loginEmail" placeholder="tvoj@email.com">
+    </div>
+    <div class="form-group">
+      <label>Lozinka</label>
+      <input type="password" [(ngModel)]="loginLozinka" placeholder="••••••••">
+    </div>
+    <button class="btn-auth btn-login" (click)="prijaviSe()">Uloguj se</button>
+    <p class="switch-text">
+      Nemaš nalog? <a routerLink="/register" class="switch-link">Registruj se</a>
+    </p>
+  </div>
+</div>

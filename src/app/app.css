@@ -1,0 +1,26 @@
+/* Osiguraj da je kontejner flex */
+.main-content {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+}
+
+.store-area {
+  flex: 3;
+  display: block;
+}
+
+.cart-area {
+  flex: 1;
+  min-width: 300px;
+  display: block !important; /* Osigurava da se vidi */
+}
+
+/* Ako je ekran mali, neka korpa ode ispod */
+@media (max-width: 800px) {
+  .main-content {
+    flex-direction: column;
+  }
+}

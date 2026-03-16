@@ -1,0 +1,39 @@
+.toy-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 20px !important;
+  justify-content: center !important;
+}
+
+.toy-card {
+  width: 250px !important; /* FIKSNA ŠIRINA KARTICE */
+  background: white !important;
+  border: 1px solid #ddd !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* OVO REŠAVA OGROMNE SLIKE */
+.img-container {
+  width: 100% !important;
+  height: 150px !important; /* FIKSNA VISINA PROSTORA ZA SLIKU */
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+.img-container img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  height: auto !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+input, select {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}

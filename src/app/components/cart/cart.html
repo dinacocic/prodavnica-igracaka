@@ -1,0 +1,72 @@
+<div class="cart-container" style="padding: 10px; background: #fff;">
+  <h3 style="border-bottom: 2px solid #3498db; padding-bottom: 5px;">Vaša Korpa</h3>
+
+  <div *ngFor="let item of stavke; let i = index" style="border: 1px solid #eee; margin-bottom: 15px; padding: 10px; border-radius: 8px;">
+    <h4 style="margin: 0;">{{ item.name }}</h4>
+    <p style="font-size: 0.8rem; color: #666; margin: 5px 0;">{{ item.description }}</p>
+    
+    <div style="font-size: 0.75rem; color: #444; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #f9f9f9; padding: 5px; border-radius: 4px;">
+      <span>📂 Tip: <b>{{ item.type.name }}</b></span>
+      <span>👶 Uzrast: <b>{{ $any(item.ageGroup)?.name || item.ageGroup }}</b></span>
+      <span>👥 Grupa: <b>{{ item.targetGroup }}</b></span>
+      <span>📅 Proizvedeno: <b>{{ item.productionDate || '2023' }}</b></span>
+    </div>
+
+    <div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-weight: bold; color: #27ae60;">{{ item.price }} RSD</span>
+      <span [style.color]="item.status === 'otkazano' ? 'red' : '#3498db'" 
+            style="padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; background: #eee;">
+        {{ item.status || 'rezervisano' }}
+      </span>
+    </div>
+
+    <div *ngIf="item.status === 'pristiglo'" style="margin-top: 10px; padding-top: 5px; border-top: 1px dotted #ccc;">
+      <label style="font-size: 0.8rem;">Vaša ocena:</label>
+      <select [(ngModel)]="item.rating" style="margin-left: 10px; padding: 2px;">
+        <option [value]="1">1 ⭐</option>
+        <option [value]="2">2 ⭐</option>
+        <option [value]="3">3 ⭐</option>
+        <option [value]="4">4 ⭐</option>
+        <option [value]="5">5 ⭐</option>
+      </select>
+    </div>
+
+    <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+      
+      <ng-container *ngIf="item.status === 'rezervisano'">
+        <button (click)="izmeni(item)" style="font-size: 0.7rem; cursor: pointer;">✏️ Izmeni</button>
+        <button (click)="promeniStatus(item, 'pristiglo')" style="font-size: 0.7rem; cursor: pointer;">✅ Stiglo</button>
+        <button (click)="promeniStatus(item, 'otkazano')" style="font-size: 0.7rem; cursor: pointer; color: orange;">🚫 Otkaži</button>
+      </ng-container>
+      
+      <button *ngIf="item.status === 'pristiglo'" (click)="ukloniStavku(i)" 
+              style="font-size: 0.7rem; color: white; background: red; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
+        🗑️ Obriši
+      </button>
+
+      <ng-container *ngIf="item.status === 'otkazano'">
+        <button (click)="promeniStatus(item, 'rezervisano')" 
+                style="font-size: 0.7rem; background: #3498db; color: white; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
+          🔄 Vrati u rezervaciju
+        </button>
+        <button (click)="ukloniStavku(i)" 
+                style="font-size: 0.7rem; color: #666; cursor: pointer; border: 1px solid #ccc; background: none; padding: 3px 8px; border-radius: 4px;">
+          🗑️ Trajno obriši
+        </button>
+      </ng-container>
+
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; border-top: 2px solid #2ecc71; padding-top: 15px;">
+    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: #2c3e50;">
+      <span>UKUPNO:</span>
+      <span>{{ ukupno }} RSD</span>
+    </div>
+
+    <button (click)="potvrdiKupovinu()" 
+            style="width: 100%; margin-top: 15px; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+      ✅ POTVRDI I KUPI
+    </button>
+  </div>
+</div>
