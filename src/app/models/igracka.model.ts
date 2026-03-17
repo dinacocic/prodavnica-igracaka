@@ -1,8 +1,6 @@
-// src/app/models/igracka.model.ts
-
 export interface Igracka {
-  toyId?: number;
-  name: string;
+  toyId?: number;  //nije obavezno
+  name: string;    //jeste obavezno
   description: string;
   price: number;
   targetGroup: string;
@@ -11,9 +9,8 @@ export interface Igracka {
   imageUrl?: string;
   status?: string;
   rating?: number;
-  // Izmeni ovaj deo:
   type: {
-    typeId: number; // Dodajemo ovo polje
+    typeId: number; 
     name: string;
   };
   recenzije?: {

@@ -23,7 +23,7 @@ export class RegisterComponent {
       localStorage.setItem('bazaKorisnika', JSON.stringify(postojeci));
       
       alert('Uspešna registracija!');
-      this.router.navigate(['/login']); // Šalje ga na login
+      this.router.navigate(['/login']); 
     }
   }
 }

@@ -1,31 +1,30 @@
-/* Glavni kontejner koji drži "oblak" */
 .auth-container {
     display: flex;
-    justify-content: center; /* Centriranje horizontalno */
-    align-items: center;     /* Centriranje vertikalno */
-    min-height: 100vh;      /* Uzima punu visinu prozora */
+    justify-content: center; 
+    align-items: center;    
+    min-height: 100vh;      
     width: 100%;
-    background-color: #f4f7f6; /* Svetlo siva pozadina */
+    background-color: #f4f7f6; 
     margin: 0;
     padding: 0;
-    position: absolute;      /* Osigurava da pokrije ceo ekran */
+    position: absolute;     
     top: 0;
     left: 0;
 }
 
-/* Tvoj "oblak" (kartica) */
+
 .auth-card {
     background: white;
     padding: 40px;
-    border-radius: 20px;     /* Zaobljeniji krajevi da liči na oblak */
+    border-radius: 20px;     
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     width: 100%;
-    max-width: 400px;        /* Širina oblaka */
+    max-width: 400px;        
     text-align: center;
     border: 1px solid #eee;
 }
 
-/* Stilovi unutar oblaka */
+
 .form-group {
     margin-bottom: 20px;
     text-align: left;
@@ -36,7 +35,7 @@
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 8px;
-    box-sizing: border-box; /* Sprečava da input "pobegne" van oblaka */
+    box-sizing: border-box; 
 }
 
 .btn-primary {

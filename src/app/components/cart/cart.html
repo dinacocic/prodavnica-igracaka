@@ -16,7 +16,7 @@
       <span style="font-weight: bold; color: #27ae60;">{{ item.price }} RSD</span>
       <span [style.color]="item.status === 'otkazano' ? 'red' : '#3498db'" 
             style="padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; background: #eee;">
-        {{ item.status || 'rezervisano' }}
+            {{ item.status || 'rezervisano' }}
       </span>
     </div>
 
@@ -39,18 +39,15 @@
         <button (click)="promeniStatus(item, 'otkazano')" style="font-size: 0.7rem; cursor: pointer; color: orange;">🚫 Otkaži</button>
       </ng-container>
       
-      <button *ngIf="item.status === 'pristiglo'" (click)="ukloniStavku(i)" 
-              style="font-size: 0.7rem; color: white; background: red; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
+      <button *ngIf="item.status === 'pristiglo'" (click)="ukloniStavku(i)" style="font-size: 0.7rem; color: white; background: red; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
         🗑️ Obriši
       </button>
 
       <ng-container *ngIf="item.status === 'otkazano'">
-        <button (click)="promeniStatus(item, 'rezervisano')" 
-                style="font-size: 0.7rem; background: #3498db; color: white; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
+        <button (click)="promeniStatus(item, 'rezervisano')" style="font-size: 0.7rem; background: #3498db; color: white; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer;">
           🔄 Vrati u rezervaciju
         </button>
-        <button (click)="ukloniStavku(i)" 
-                style="font-size: 0.7rem; color: #666; cursor: pointer; border: 1px solid #ccc; background: none; padding: 3px 8px; border-radius: 4px;">
+        <button (click)="ukloniStavku(i)" style="font-size: 0.7rem; color: #666; cursor: pointer; border: 1px solid #ccc; background: none; padding: 3px 8px; border-radius: 4px;">
           🗑️ Trajno obriši
         </button>
       </ng-container>
@@ -64,8 +61,7 @@
       <span>{{ ukupno }} RSD</span>
     </div>
 
-    <button (click)="potvrdiKupovinu()" 
-            style="width: 100%; margin-top: 15px; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+    <button (click)="potvrdiKupovinu()" style="width: 100%; margin-top: 15px; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
       ✅ POTVRDI I KUPI
     </button>
   </div>

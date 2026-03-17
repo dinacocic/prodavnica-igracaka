@@ -1,12 +1,12 @@
 export interface Korisnik {
-  ime?: string;        // Dodajemo ovo zbog auth.ts
-  prezime?: string;    // Dodajemo ovo zbog auth.ts
-  imePrezime?: string; // Ovo koristiš u profilu
-  email: string;
+  ime?: string;        
+  prezime?: string;    
+  imePrezime?: string; 
+  email: string; 
   telefon: string;
-  adresa: string;
+  adresa: string; //obavezno - bez adrese nema dostave
   omiljeneVrste: string;
   username?: string;
   password?: string;
-  lozinka?: string;    // Dodajemo ovo jer ga auth.ts traži
+  lozinka?: string;   
 }

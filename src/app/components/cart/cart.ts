@@ -11,16 +11,15 @@ import { Igracka } from '../../models/igracka.model';
   styleUrl: './cart.css'
 })
 export class CartComponent {
-  @Input() stavke: Igracka[] = []; // Ovde je naziv 'stavke'
-  @Output() onCheckout = new EventEmitter<void>(); // I ovde je 'onCheckout'
+  @Input() stavke: Igracka[] = []; 
+  @Output() onCheckout = new EventEmitter<void>(); 
   @Output() onRemove = new EventEmitter<number>();
  
-
+  //ukupna cena
   get ukupno() {
     return this.stavke.reduce((sum, item) => sum + item.price, 0);
   }
 
-  // Menjanje podataka - dozvoljeno samo za 'rezervisano'
   izmeni(igracka: any) {
     if (igracka.status === 'rezervisano') {
       const noviNaziv = prompt('Izmeni naziv igračke:', igracka.name);
@@ -30,17 +29,13 @@ export class CartComponent {
     }
   }
 
-  // Menjanje statusa
-  // U cart.ts fajlu
-promeniStatus(item: any, noviStatus: string) {
-  item.status = noviStatus;
-  
-  if (noviStatus === 'otkazano') {
-    console.log(`Igračka ${item.name} je otkazana, ali je još uvek u korpi.`);
+  promeniStatus(item: any, noviStatus: string) {
+    item.status = noviStatus;
+    if (noviStatus === 'otkazano') {
+      console.log(`Igračka ${item.name} je otkazana, ali je još uvek u korpi.`);
+    }
   }
-}
 
-  // Brisanje iz korpe - poziva tvoju funkciju u app.ts
   ukloniStavku(index: number) {
     this.onRemove.emit(index);
   }

@@ -6,7 +6,7 @@
 }
 
 .toy-card {
-  width: 250px !important; /* FIKSNA ŠIRINA KARTICE */
+  width: 250px !important; 
   background: white !important;
   border: 1px solid #ddd !important;
   border-radius: 8px !important;
@@ -15,10 +15,9 @@
   flex-direction: column !important;
 }
 
-/* OVO REŠAVA OGROMNE SLIKE */
 .img-container {
   width: 100% !important;
-  height: 150px !important; /* FIKSNA VISINA PROSTORA ZA SLIKU */
+  height: 150px !important; 
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;

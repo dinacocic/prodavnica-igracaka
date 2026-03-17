@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // Obavezno za [(ngModel)]
+import { FormsModule } from '@angular/forms'; 
 import { Korisnik } from '../../models/korisnik.model';
 import { Router } from '@angular/router';
 
@@ -18,7 +18,7 @@ export class ProfileComponent implements OnInit {
     email: '',
     telefon: '',
     adresa: '',
-    omiljeniTip: '', // Podatak o omiljenoj vrsti igračaka
+    omiljeniTip: '',
     password: ''
   };
 
@@ -44,17 +44,12 @@ export class ProfileComponent implements OnInit {
   }
 
   sacuvajIzmene() {
-  // 1. Ažuriraj trenutno ulogovanog (za sesiju)
   localStorage.setItem('ulogovaniKorisnik', JSON.stringify(this.korisnik));
-
-  // 2. Ažuriraj ga i u glavnoj bazi (da bi login radio sledeći put)
   let baza = JSON.parse(localStorage.getItem('bazaKorisnika') || '[]');
-  
-  // Nalazimo index korisnika u bazi po emailu (jer je on jedinstven)
   const index = baza.findIndex((k: any) => k.email === this.korisnik.email);
 
   if (index !== -1) {
-    baza[index] = this.korisnik; // Zamenjujemo starog korisnika novim podacima
+    baza[index] = this.korisnik; 
     localStorage.setItem('bazaKorisnika', JSON.stringify(baza));
   }
 

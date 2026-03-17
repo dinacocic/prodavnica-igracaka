@@ -16,23 +16,21 @@ export class LoginComponent {
 
   constructor(private router: Router) {}
 
-  // src/app/components/auth/login.ts
-
-prijaviSe() {
-  const baza = JSON.parse(localStorage.getItem('bazaKorisnika') || '[]');
   
-  // Tražimo korisnika u nizu koji ima isti email i lozinku
-  const pronadjenKorisnik = baza.find((k: any) => 
-    k.email === this.loginEmail && (k.lozinka === this.loginLozinka || k.password === this.loginLozinka)
-  );
 
-  if (pronadjenKorisnik) {
-    // Čuvamo ga kao trenutno ulogovanog da bi Profil i Store znali ko je tu
-    localStorage.setItem('ulogovaniKorisnik', JSON.stringify(pronadjenKorisnik));
-    alert('Uspešna prijava!');
-    this.router.navigate(['/store']);
-  } else {
-    alert('Pogrešan email ili lozinka!');
+  prijaviSe() {
+    const baza = JSON.parse(localStorage.getItem('bazaKorisnika') || '[]');
+    const pronadjenKorisnik = baza.find((k: any) => 
+      k.email === this.loginEmail && (k.lozinka === this.loginLozinka || k.password === this.loginLozinka)
+    );
+
+    if (pronadjenKorisnik) {
+      localStorage.setItem('ulogovaniKorisnik', JSON.stringify(pronadjenKorisnik));
+      alert('Uspešna prijava!');
+      this.router.navigate(['/store']);
+    }
+    else {
+      alert('Pogrešan email ili lozinka!');
+    }
   }
-}
 }
