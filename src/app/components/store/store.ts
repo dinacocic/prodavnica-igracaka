@@ -83,6 +83,7 @@ export class StoreComponent implements OnInit {
     const novaStavka = { ...igracka, status: 'rezervisano' };
     this.korpa = [...this.korpa, novaStavka];
     this.onAddToCard.emit(novaStavka);
+    alert(`Igračka "${igracka.name}" je uspešno rezervisana!`);
   }
 
   obrisiIzKorpe(index: number) {
