@@ -9,5 +9,5 @@ input:focus {
 }
 
 .auth-card:hover {
-    transform: translateY(-5px); /* Lagano se podigne kad se pređe mišem */
+    transform: translateY(-5px);
 }

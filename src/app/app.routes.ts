@@ -5,7 +5,6 @@ import { StoreComponent } from './components/store/store';
 import { ProfileComponent } from './components/profile/profile';
 
 export const routes: Routes = [
-  // Sada je registracija prva stanica
   { path: '', redirectTo: 'register', pathMatch: 'full' }, 
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },

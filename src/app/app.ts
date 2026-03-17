@@ -1,4 +1,3 @@
-// src/app/app.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StoreComponent } from './components/store/store'; 
@@ -9,10 +8,7 @@ import { Igracka } from './models/igracka.model';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,  
-    RouterModule
-  ],
+  imports: [ CommonModule, RouterModule ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -26,8 +22,6 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.osveziPodatkeKorisnika();
   }
-
-  // --- LOGIKA KORISNIKA ---
 
   osveziPodatkeKorisnika() {
     const sacuvan = localStorage.getItem('ulogovaniKorisnik');
@@ -52,10 +46,8 @@ export class AppComponent implements OnInit {
     this.isUlogovan = false;
     this.trenutniKorisnik = null;
     this.korpa = []; 
-    this.router.navigate(['/login']); // Bolje da te baci na login nakon odjave
+    this.router.navigate(['/login']); 
   }
-
-  // --- LOGIKA KORPE ---
 
   dodajUKorpu(igracka: Igracka) {
     const novaIgracka = { ...igracka, status: 'rezervisano' };
@@ -80,8 +72,6 @@ export class AppComponent implements OnInit {
     this.router.navigate(['/store']);
   }
 
-  // --- NAVIGACIJA ---
-
   idiNaProdavnicu() {
     this.router.navigate(['/store']);
   }
@@ -90,7 +80,6 @@ export class AppComponent implements OnInit {
     this.router.navigate(['/profile']);
   }
 
-  // Ova funkcija povezuje StoreComponent sa glavnom korpom u AppComponent-u
   onRouteActivate(componentRef: any) {
     if (componentRef instanceof StoreComponent) {
       componentRef.onAddToCard.subscribe((igracka: Igracka) => {
